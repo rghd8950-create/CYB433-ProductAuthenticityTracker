@@ -89,12 +89,12 @@ Blockchain provides a transparent and tamper-resistant record of registered prod
 |---|---|---|---|---|
 | 1 | Raghad Musallam Alharbi | 4456787 | [rghd8950-create](https://github.com/rghd8950-create) | Product Registration and Data Structure |
 | 2 | Shahad Osama Alqaidi | 4451557 | [CYB44SH](https://github.com/CYB44SH) | Access Control and Security Rules |
-| 3 | Haneen Atiyah Alharbi | 4453297 | [QuantumDevPro](https://github.com/QuantumDevPro) | Custody Acceptance and Lifecycle |
-| 4 | Shouq Faiz Aljuhani | 4453834 | [shouqc0ded](https://github.com/shouqc0ded) | Custody Transfer Requests |
+| 3 | Haneen Atiah Alharbi | 4453297 | [QuantumDevPro](https://github.com/QuantumDevPro) | Custody Acceptance and Lifecycle |
+| 4 | Shouq Faez Aljohani | 4453834 | [shouqc0ded](https://github.com/shouqc0ded) | Custody Transfer Requests |
 | 5 | Amal Saad Alassaf | 4451352 | [Amal-Alassaf](https://github.com/Amal-Alassaf) | Product Verification and Theft Management |
 | 6 | Joud Hamed Alharbi | 4456647 | [Joudha](https://github.com/Joudha) | Testing, Coverage and Gas Measurement |
 | 7 | Rawan Lafi Aljuhani | 4451204 | [rwnalgohani-ai](https://github.com/rwnalgohani-ai) | Security Audit and Code Optimization |
-| 8 | Bushra Abdulaziz Almutairfi | 4450234 | [bu-h20](https://github.com/bu-h20) | Deployment and On-Chain Verification |
+| 8 | Bushra Abdulaziz Almotarrafi | 4450234 | [bu-h20](https://github.com/bu-h20) | Deployment and On-Chain Verification |
 
 **Repository Owner:** Raghad Musallam Alharbi.
 
@@ -124,7 +124,7 @@ Access Control and Security Rules
 - removeParticipant function.
 - Access control and unauthorized access tests.
 
-### 3. Haneen Atiyah Alharbi
+### 3. Haneen Atiah Alharbi
 
 Custody Acceptance and Lifecycle
 
@@ -134,7 +134,7 @@ Custody Acceptance and Lifecycle
 - Supply chain stage transitions.
 - Custody acceptance and lifecycle tests.
 
-### 4. Shouq Faiz Aljuhani
+### 4. Shouq Faez Aljohani
 
 Custody Transfer Requests
 
@@ -174,7 +174,7 @@ Security Audit and Code Optimization
 - Storage packing and gas optimization.
 - Final Slither audit and justification of remaining findings.
 
-### 8. Bushra Abdulaziz Almutairfi
+### 8. Bushra Abdulaziz Almotarrafi
 
 Deployment and On-Chain Verification
 
