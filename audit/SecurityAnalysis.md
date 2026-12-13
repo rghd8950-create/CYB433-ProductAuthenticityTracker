@@ -1,14 +1,56 @@
-# Security audit review (draft for validation)
-Initial: 7 findings. Final: 3 findings, 6 contracts and 102 detectors. No High/Medium findings reported.
+# Security Audit Review
 
-| Detector | Severity | Review |
+## 1. Slither Results
+
+- Initial findings: 7
+- Final findings: 3
+- Validation findings: 3
+- Contracts analyzed: 6
+- Detectors used: 102
+- High and Medium findings: None reported
+
+## 2. Remaining Findings
+
+| Detector | Severity | Justification |
 |---|---|---|
-| timestamp | Low | cancelTransfer lines 310–324 compares pendingCustodian to address(0), not time. registeredAt is stored as metadata; review as a likely false positive. |
-| pragma | Informational | OpenZeppelin ^0.8.20 and project ^0.8.24 overlap; Hardhat pins 0.8.24. |
-| solc-version | Low | Dependency pragma permits older versions. Check the three named compiler bugs against the pinned compiler and applicable settings before accepting. |
+| timestamp | Low | Likely false positive. The cancelTransfer function checks the pending custodian address, not a timestamp. |
+| pragma | Informational | Both Solidity version constraints are compatible with compiler 0.8.24. |
+| solc-version | Low | The three reported compiler bugs were fixed in versions 0.8.21 and 0.8.23. The project uses version 0.8.24. |
 
-Storage packing groups uint64 registeredAt with manufacturer, and stage/stolen with currentCustodian. Deployment gas: 1372028 to 1244119. Registration: 142402 to 118327. Recovery increased from 29703 to 32915; do not claim universal savings.
+## 3. Gas Optimization
 
-Residual design risks: inherited renounceRole can leave the contract without an admin; duplicate registration does not authenticate a physical label. Review these limitations with the group before changing the deployed contract.
+Storage packing reduces storage usage by grouping
+registeredAt with manufacturer, and stage and stolen
+with currentCustodian.
 
-Validation to complete: rerun Slither; compare initial and final logs; verify compiler bug applicability and document evidence. Do not replace original reports without preserving comparable evidence.
+| Operation | Before | After |
+|---|---:|---:|
+| Deployment | 1372028 | 1244119 |
+| Product Registration | 142402 | 118327 |
+| Product Recovery | 29703 | 32915 |
+
+Deployment and registration costs decreased, while
+product recovery costs increased.
+
+## 4. Residual Design Risks
+
+The inherited renounceRole function may cause the
+loss of administrative access if the sole admin
+renounces the admin role.
+
+Duplicate registration is prevented on-chain, but
+physical labels may still be copied.
+
+These limitations should be considered in future
+production improvements.
+
+## 5. Validation
+
+Slither was executed again and reported three
+findings, matching the previous final audit count.
+
+The original audit reports were preserved.
+
+## Reference
+
+https://docs.soliditylang.org/en/v0.8.23/bugs.html
