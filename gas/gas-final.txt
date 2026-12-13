@@ -1,0 +1,102 @@
+﻿
+  02_Shahad additional tests
+    ✔ rejects participant removal by a manufacturer
+    ✔ rejects registration after manufacturer role removal
+    ✔ rejects removal using an invalid role
+
+  04_Shouq additional tests
+    ✔ allows a new request after cancellation
+    ✔ prevents the pending recipient from cancelling custody
+
+  Final Coverage Test
+    ✔ rejects participant removal using zero address
+
+  06_Joud integration tests
+    ✔ preserves product state after unauthorized cancellation
+    ✔ isolates theft status between different products
+    ✔ preserves product state after repeated theft reporting
+
+  03_Haneen additional tests
+    ✔ preserves custody and stage until each recipient accepts
+
+  ProductAuthenticityTracker
+    ✔ 01 - Assigns the admin role
+    ✔ 02 - Allows admin to add a participant
+    ✔ 03 - Rejects unauthorized participant management
+    ✔ 04 - Rejects zero participant address
+    ✔ 05 - Rejects invalid roles
+    ✔ 06 - Rejects duplicate role assignment
+    ✔ 07 - Allows admin to remove a participant
+    ✔ 08 - Rejects removal of an unassigned role
+    ✔ 09 - Rejects direct grantRole calls
+    ✔ 10 - Rejects direct revokeRole calls
+    ✔ 11 - Registers a product successfully
+    ✔ 12 - Rejects unauthorized product registration
+    ✔ 13 - Rejects duplicate serial hashes
+    ✔ 14 - Rejects an empty serial hash
+    ✔ 15 - Rejects an empty metadata hash
+    ✔ 16 - Requests a valid custody transfer
+    ✔ 17 - Transfers custody to the distributor
+    ✔ 18 - Transfers custody to the retailer
+    ✔ 19 - Transfers custody to the customer
+    ✔ 20 - Rejects unauthorized transfer requests
+    ✔ 21 - Rejects acceptance by the wrong recipient
+    ✔ 22 - Rejects skipping supply-chain stages
+    ✔ 23 - Rejects transfer to zero address
+    ✔ 24 - Rejects transfer to the current custodian
+    ✔ 25 - Rejects duplicate pending transfers
+    ✔ 26 - Cancels a pending transfer
+    ✔ 27 - Rejects cancellation without a pending transfer
+    ✔ 28 - Rejects acceptance after recipient role removal
+    ✔ 29 - Allows the custodian to report theft
+    ✔ 30 - Blocks transfer of a stolen product
+    ✔ 31 - Cancels pending transfer when theft is reported
+    ✔ 32 - Rejects unauthorized theft reporting
+    ✔ 33 - Allows admin to recover a stolen product
+    ✔ 34 - Rejects unauthorized product recovery
+    ✔ 35 - Rejects recovery of a non-stolen product
+    ✔ 36 - Allows public product verification
+    ✔ 37 - Identifies an unregistered product
+    ✔ 38 - Rejects reading a nonexistent product
+    ✔ 39 - Rejects further transfer after sale
+    ✔ 40 - Preserves the lifecycle stage after recovery
+
+  01_Raghad additional tests
+    ✔ keeps two product records independent
+    ✔ rejects the same serial from another authorized manufacturer
+
+  05_Amal additional tests
+    ✔ blocks acceptance after theft and requires a new request after recovery
+
+·----------------------------------------------------|---------------------------|-------------|-----------------------------·
+|                Solc version: 0.8.24                ·  Optimizer enabled: true  ·  Runs: 200  ·  Block limit: 60000000 gas  │
+·····················································|···························|·············|······························
+|  Methods                                                                                                                   │
+·······························|·····················|·············|·············|·············|···············|··············
+|  Contract                    ·  Method             ·  Min        ·  Max        ·  Avg        ·  # calls      ·  usd (avg)  │
+·······························|·····················|·············|·············|·············|···············|··············
+|  ProductAuthenticityTracker  ·  acceptTransfer     ·      35890  ·      38064  ·      37467  ·           17  ·          -  │
+·······························|·····················|·············|·············|·············|···············|··············
+|  ProductAuthenticityTracker  ·  addParticipant     ·      51314  ·      51408  ·      51356  ·          159  ·          -  │
+·······························|·····················|·············|·············|·············|···············|··············
+|  ProductAuthenticityTracker  ·  cancelTransfer     ·          -  ·          -  ·      28220  ·            3  ·          -  │
+·······························|·····················|·············|·············|·············|···············|··············
+|  ProductAuthenticityTracker  ·  recoverProduct     ·          -  ·          -  ·      32915  ·            4  ·          -  │
+·······························|·····················|·············|·············|·············|···············|··············
+|  ProductAuthenticityTracker  ·  registerProduct    ·          -  ·          -  ·     118327  ·           37  ·          -  │
+·······························|·····················|·············|·············|·············|···············|··············
+|  ProductAuthenticityTracker  ·  removeParticipant  ·      29350  ·      29385  ·      29359  ·            4  ·          -  │
+·······························|·····················|·············|·············|·············|···············|··············
+|  ProductAuthenticityTracker  ·  reportStolen       ·      32651  ·      33266  ·      33154  ·           11  ·          -  │
+·······························|·····················|·············|·············|·············|···············|··············
+|  ProductAuthenticityTracker  ·  requestTransfer    ·      54444  ·      56618  ·      56226  ·           26  ·          -  │
+·······························|·····················|·············|·············|·············|···············|··············
+|  Deployments                                       ·                                         ·  % of limit   ·             │
+·····················································|·············|·············|·············|···············|··············
+|  ProductAuthenticityTracker                        ·          -  ·          -  ·    1244119  ·        2.1 %  ·          -  │
+·----------------------------------------------------|-------------|-------------|-------------|---------------|-------------·
+
+  53 passing (2s)
+
+
+
